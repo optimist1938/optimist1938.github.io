@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Optimist 1938</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="home-main">
+    <header class="masthead">
+      <div class="masthead-copy">
+        <h1 class="brand-heading">
+          <img
+            class="brand-art"
+            src="assets/optimist-1938-brand.png"
+            alt="Optimist 1938"
+            width="908"
+            height="182"
+          />
+        </h1>
+        <p class="masthead-intro">
+          Notes on the ideas that excite me — <span class="intro-sky">deep learning research &amp; beyond</span>
+        </p>
+      </div>
+      <div class="masthead-art" aria-hidden="true">
+        <img
+          src="assets/hero-sky-art.png"
+          alt=""
+        />
+      </div>
+    </header>
+
+    <section class="topics-bar" aria-label="Topics">
+      <div class="topics-list">
+        <a class="topic-pill" href="ai-for-science/index.html">
+          <svg class="topic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 3h6" />
+            <path d="M10 3v5.2L5.3 16.7A2.5 2.5 0 0 0 7.45 20.5h9.1a2.5 2.5 0 0 0 2.15-3.8L14 8.2V3" />
+            <path d="M7.6 15.2c2.2-1 4.4 1 8.8 0" />
+            <path d="M18.5 4.2l.45 1.35 1.35.45-1.35.45-.45 1.35-.45-1.35-1.35-.45 1.35-.45z" fill="currentColor" stroke="none" />
+          </svg>
+          <span>AI for Science</span>
+        </a>
+      </div>
+
+      <div class="carousel-controls" aria-label="Scroll posts">
+        <button class="carousel-btn" id="carousel-prev" type="button" aria-label="Previous post">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 3.5L5.5 8L10 12.5" />
+          </svg>
+        </button>
+        <button class="carousel-btn" id="carousel-next" type="button" aria-label="Next post">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3.5L10.5 8L6 12.5" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="carousel-section" aria-label="Recent posts">
+      <div class="carousel-track" id="carousel-track">
+        <a class="post-card" href="ai-for-science/weathernext-3.html" data-topic="ai-for-science">
+          <div class="post-card-media">
+            <img
+              src="assets/weathernext3-cover.jpg"
+              alt="WeatherNext 3 editorial cover artwork"
+              loading="eager"
+            />
+          </div>
+          <div class="post-card-info">
+            <h2 class="post-card-title">WeatherNext 3</h2>
+            <time class="post-card-date" datetime="2026-12">December 2026</time>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const track = document.getElementById("carousel-track");
+    const prevBtn = document.getElementById("carousel-prev");
+    const nextBtn = document.getElementById("carousel-next");
+
+    function updateButtons() {
+      const maxScroll = track.scrollWidth - track.clientWidth - 2;
+      prevBtn.disabled = track.scrollLeft <= 2;
+      nextBtn.disabled = maxScroll <= 0 || track.scrollLeft >= maxScroll;
+    }
+
+    prevBtn.addEventListener("click", () => {
+      track.scrollBy({ left: -Math.min(712, track.clientWidth * 0.85), behavior: "smooth" });
+    });
+
+    nextBtn.addEventListener("click", () => {
+      track.scrollBy({ left: Math.min(712, track.clientWidth * 0.85), behavior: "smooth" });
+    });
+
+    track.addEventListener("scroll", updateButtons, { passive: true });
+    window.addEventListener("resize", updateButtons);
+    updateButtons();
+  </script>
+</body>
+</html>

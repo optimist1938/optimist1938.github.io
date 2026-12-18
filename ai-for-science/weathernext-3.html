@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WeatherNext 3 — Optimist 1938</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <nav class="article-topbar" aria-label="Back to home">
+    <a class="topbar-back" href="../index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 3.5L5.5 8L10 12.5" />
+      </svg>
+      <span>Optimist 1938</span>
+    </a>
+  </nav>
+
+  <main class="article-shell">
+    <header class="article-header">
+      <a class="article-eyebrow" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 3h6" />
+          <path d="M10 3v5.2L5.3 16.7A2.5 2.5 0 0 0 7.45 20.5h9.1a2.5 2.5 0 0 0 2.15-3.8L14 8.2V3" />
+          <path d="M7.6 15.2c2.2-1 4.4 1 8.8 0" />
+          <path d="M18.5 4.2l.45 1.35 1.35.45-1.35.45-.45 1.35-.45-1.35-1.35-.45 1.35-.45z" fill="currentColor" stroke="none" />
+        </svg>
+        <span>AI for Science</span>
+      </a>
+      <h1 class="article-title">WeatherNext 3</h1>
+      <p class="article-date"><time datetime="2026-12">December 2026</time></p>
+    </header>
+
+    <div class="article-layout">
+      <aside class="article-toc" aria-label="Contents">
+        <ul>
+          <li><a href="#evolution">Evolution of weather forecasting</a></li>
+          <li><a href="#quick-intro">A quick intro</a></li>
+          <li><a href="#weathernext-3">WeatherNext 3</a></li>
+          <li><a href="#multimodality">Dealing with multimodality</a></li>
+          <li><a href="#uncertainty">Dealing with uncertainty</a></li>
+          <li><a href="#training">Training techniques</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+          <li><a href="#references">References</a></li>
+        </ul>
+      </aside>
+
+      <article class="article-body">
+        <h2 id="evolution">Evolution of weather forecasting problem</h2>
+
+        <p>We can think of the atmosphere as a giant, interconnected fluid — and that's what makes weather prediction so hard. Think about what happens when you drop even a tiny pebble into water (another fluid): the consequences are disproportionately large, sending ripples spreading wider and wider. The "butterfly effect", as meteorologist Edward Lorenz famously called it (building on an idea Ray Bradbury had already made famous in sci-fi). The same logic applies to weather: small perturbations, like a slightly stronger gust of wind or a tiny shift in sea surface temperature, can eventually snowball into a torrential downpour or a full-blown hurricane. Another problem is that because the atmosphere is a continuous fluid, everything is coupled: something that happens over Russia can have a direct, surprisingly fast effect on the United States. So if we want to forecast not just the next hour or day, but at least the next week, we have to take into account the entire globe! And that's only half the story: beyond "epistemic uncertainty" (incomplete or noisy measurements), there's also genuine, irreducible randomness in how the atmosphere evolves—some processes may or may not trigger, and nobody can know for sure. So, when we try to apply machine learning for weather prediction, we run into familiar challenges, just in a much sharper form:</p>
+
+        <ul>
+          <li><strong>Multimodality:</strong> To keep the butterfly effect in check, models have to combine a wide range of observation sources (satellites, surface weather stations, Doppler radars, weather balloons, ocean buoys, and more). In standard omni-models (text, image, audio, video), multimodality is largely a semantic alignment problem—a photo of a "dog," the sound of a "dog" barking, a video of a "dog" — with everything neatly sliced into uniform tokens. Every pixel in an image sits on the same regular grid, and every second of audio has the same number of samples. None of that holds for weather forecasting. Observations are wildly non-uniform: super dense over populated land, sparse over the oceans, and completely different in structure. On top of that, different modalities measure fundamentally different physical quantities: weather stations record point temperatures, Doppler radars capture radio echoes, and satellites measure the intensity of radiation escaping Earth. These are distinct physical phenomena. You can't just "align" them the way you align an image with a caption.</li>
+          <li><strong>Uncertainty:</strong> Of course, density estimation is a ubiquitous problem in deep learning. In classic domains like NLP, we can optimize log-likelihood directly, since the number of tokens is relatively manageable. Even for images (say, a 512×512 RGB image), we're dealing with roughly 0.8 million values. For weather, it's vastly harder: we have to predict the entire Earth at once, which means at least 235 million (or more!) values per frame. That makes direct log-likelihood intractable, and the inherent uncertainty of the atmosphere only makes things tougher.</li>
+        </ul>
+
+        <figure class="article-figure">
+          <div class="figure-frame" data-zoom="../assets/diagrams/weather-ml-challenges.png">
+            <img src="../assets/diagrams/weather-ml-challenges.png" alt="Standard ML vs Weather ML challenges: multimodality and scale/uncertainty" loading="lazy" />
+          </div>
+        </figure>
+
+        <p>As you can see, machine learning faces far steeper challenges here than in most other domains. To tackle them, researchers have to come up with smarter, more parameter-efficient ideas. Let's take a deep dive into WeatherNext 3, then—but first, a little bit of history.</p>
+
+        <h3 id="quick-intro">A quick Intro</h3>
+
+        <p>At the dawn of civilization (if we can call the late 20th century that), weather forecasting was all about numerical physics solvers. For decades, meteorologists relied on massive supercomputers to solve the atmosphere's governing equations numerically and simulate how the weather would evolve. Of course, these methods were far from perfect—both in accuracy and in the sheer compute they demanded.</p>
+
+        <p>Then the first machine learning solutions started to appear. The pipeline looked like this:</p>
+
+        <figure class="article-figure">
+          <div class="figure-frame" data-zoom="../assets/diagrams/weather-forecasting-stages.png">
+            <img src="../assets/diagrams/weather-forecasting-stages.png" alt="Traditional ML weather forecasting pipeline: Observations to Analysis to Raw Forecast to Post-processed Forecast" loading="lazy" />
+          </div>
+        </figure>
+
+        <p>Let's walk through each step:</p>
+
+        <ul>
+          <li><strong>Observations → Analysis:</strong> We start with the scattered, asynchronous observations we talked about earlier and turn them into a regular grid, called an <em>analysis</em>, with grid cells around 0.25° or 1° across. Traditionally, analyses are physics-based: we use numerical physics models (data assimilation) to map sparse, continuous observations onto a discrete global grid, since models before WeatherNext 3 struggled to forecast directly from raw observations.</li>
+          <li><strong>Analysis → Raw Forecast:</strong> We feed that analysis grid into an AI model, which predicts the state of the same grid at future time steps.</li>
+          <li><strong>Raw Forecast → Post-processed Forecast:</strong> Because the analysis grid can't be made fine enough for local predictions without overwhelming the physics engines behind it, we then downscale and interpolate the raw forecast onto a much finer map, again relying on extra physics and post-processing steps.</li>
+        </ul>
+
+        <p>That was the picture of weather forecasting up until the autumn of 2026: AI only lived in the middle <em>analysis → raw forecast</em> stage.</p>
+
+        <p>Of course, this setup is far from optimal. For one thing, relying on an analysis creates a bottleneck: it's typically updated only every 6 hours, which caps how frequently we can issue fresh forecasts. The real dream is a single multimodal architecture that ingests raw observations directly and predicts weather across the entire globe in one go, skipping both the analysis and post-processing stages.</p>
+
+        <figure class="article-figure">
+          <div class="figure-frame" data-zoom="../assets/diagrams/weather-forecasting-dream.png">
+            <img src="../assets/diagrams/weather-forecasting-dream.png" alt="End-to-end dream: raw observations directly to multimodal global forecasts" loading="lazy" />
+          </div>
+        </figure>
+
+        <p>That's hard, really hard: the complex nature of multimodality and uncertainty you have to capture in a single forward pass are wild.</p>
+
+        <p>And yet... this autumn, researchers at Google DeepMind solved (at least partially) this exact problem. Now let's talk about WeatherNext 3!</p>
+
+        <h3 id="weathernext-3">WeatherNext 3</h3>
+
+        <p>WeatherNext 3 is a game changer (the kind of release that gets people on Twitter posting <em>"OMG!! I CAN'T BELIEVE IT! THIS IS THE GPT-3.5 MOMENT FOR WEATHER PREDICTION!"</em>). Its main breakthroughs come down to two big ideas:</p>
+
+        <ol>
+          <li><strong>Raw geostationary satellites &amp; mixing timescales:</strong> It's the first global model able to ingest raw geostationary satellite data directly. We can't eliminate the analysis step completely: we still need a physics-based 3D snapshot of the full planet, but pairing the 6-hour-delayed global analysis with fresh, hourly satellite observations lets WeatherNext 3 refresh forecasts much faster while leaning less heavily on expensive physics simulations. Think of it as multimodality across the <em>time</em> axis: mixing slow global maps with fast live satellites. Surprisingly, this works really well, even though the idea is still rare in other fields—it's only starting to emerge in <a href="https://arxiv.org/abs/2506.01953" target="_blank" rel="noopener">fast-and-slow reasoning in robotics</a>. Here, though, it's a real, proven success.</li>
+          <li><strong>Multimodal outputs (cutting out post-processing):</strong> WeatherNext 3 isn't restricted to outputting the same fixed grid it took in — it predicts across resolutions, arbitrary point locations, and cyclone tracks natively, dramatically simplifying (or even eliminating) the old post-processing pipeline.</li>
+        </ol>
+
+        <p>Let's dive into how the architecture pulls this off. And also speak about uncertainty, a thing that is not novel in this architecture, but still comes from other weather prediction papers, not mainstream DL.</p>
+
+        <h3 id="multimodality">Dealing with multimodality</h3>
+
+        <p>Earlier architectures were locked into outputting the exact same object they took in—the same grid at the exact same resolution. WeatherNext 3 breaks out of that box: from one shared latent representation, it can decode into grids at different resolutions, continuous point forecasts at arbitrary coordinates (down to 0.05°), or dedicated tropical cyclone tracks. That means we no longer need a separate physics engine to interpolate between grid cells or a standalone "hurricane predictor." WeatherNext 3 handles all of these natively, which is a massive leap ahead.</p>
+
+        <figure class="article-figure">
+          <div class="figure-frame" data-zoom="../assets/diagrams/weathernext3-multimodal-io.png">
+            <img src="../assets/diagrams/weathernext3-multimodal-io.png" alt="WeatherNext 3 multimodal inputs, icosahedral latent sphere, and multimodal outputs" loading="lazy" />
+          </div>
+        </figure>
+
+        <p>How did they pull that off? Their approach is quite different from what's standard in trendier domains.</p>
+
+        <p>In mainstream deep learning, people (or maybe not people, their agents 😭) flatten all the information into a 1D array and concatenate it into one giant sequence. That simply isn't possible in weather forecasting: we can't run huge models on vectors that massive. Yet compression is a painful trade-off (which is why classic DL usually prefers to burn memory instead), fine details get blurred out. Google DeepMind's researchers came up with two smart ideas to handle this:</p>
+
+        <ul>
+          <li><strong>A structured spherical latent space:</strong> Instead of an arbitrary, fully learned latent space, the latent representation has built-in geometry: a sphere (an icosahedral mesh). Compressing onto a sphere with fixed geometric structure makes the compression far less lossy.</li>
+          <li><strong>High-resolution skip connections:</strong> Before compressing into the sphere, the model takes a "screenshot" of the high-resolution inputs, runs the heavy transformer in latent space, decodes back, and adds that initial "screenshot" right back in. That way, fine-grained details that would otherwise be lost to compression survive intact.</li>
+        </ul>
+
+        <p>Last but not least, WeatherNext 3 uses small, separate encoders for each modality rather than one giant unified encoder. It's a simple but clever trick: adding a new modality later just means training its own lightweight encoder while keeping everything else untouched.</p>
+
+        <figure class="article-figure">
+          <div class="figure-frame" data-zoom="../assets/diagrams/weathernext3-skip-encoders.png">
+            <img src="../assets/diagrams/weathernext3-skip-encoders.png" alt="WeatherNext 3 separate modality encoders and high-resolution skip connections" loading="lazy" />
+          </div>
+        </figure>
+
+        <h3 id="uncertainty">Dealing with uncertainty</h3>
+
+        <p>Just as a quick reminder, weather forecasting is hard because we're up against two kinds of randomness: (1) <strong>epistemic uncertainty</strong> (incomplete data and model limitations) and (2) <strong>inherent (aleatoric) uncertainty</strong> (built-in atmospheric chaos that can flip the outcome completely). And direct log-likelihood is off the table. Here's how WeatherNext 3 handles both:</p>
+
+        <ul>
+          <li><strong>Inherent uncertainty:</strong> Researchers use <em>Functional Generative Networks (FGNs)</em>, injecting random noise straight into the network's internal normalization layers. Perturbing activations this way is genuinely clever: it gives the model rich, spatially coherent randomness (much like input-level noise) at a fraction of the compute it would take to perturb millions of weights directly: producing sharp weather samples in a single forward pass.</li>
+          <li><strong>Epistemic uncertainty:</strong> To capture model uncertainty (and avoid being overconfident in the training set), WeatherNext 3 trains just two separate copies of the network with a neat dropout trick: during training, all sampled scenarios share the <em>exact same</em> random dropout mask, while at test time each scenario gets its own <em>independent</em> dropout mask. That gives us the calibrated spread of a much larger ensemble at a fraction of the cost. With standard independent dropout during training, the model can learn to cheat around that disagreement; by sharing the mask during training and switching to independent masks at test time, WeatherNext 3 genuinely "surprises" the model at inference, boosting true epistemic spread.</li>
+        </ul>
+
+        <h3 id="training">(Pre-) training techniques</h3>
+
+        <p>Given the sheer scale and variety of data the model has to absorb, training techniques deserve their own section. First—and this idea will feel familiar from mainstream DL—the authors use progressive-resolution training: they start cheaply on coarse, low-resolution analyses to learn the broad laws of atmospheric dynamics, then progressively fine-tune on finer grids and raw observations. What's genuinely impressive is how Google DeepMind synchronized four separate schedules: spatial resolution, time-step/rollout horizon, data eras (different datasets), and frozen-backbone sparse heads into one 10-stage recipe without destabilizing training.</p>
+
+        <figure class="article-figure">
+          <div class="figure-frame" data-zoom="../assets/diagrams/weathernext3-training-curriculum.png">
+            <img src="../assets/diagrams/weathernext3-training-curriculum.png" alt="WeatherNext 3 10-stage training curriculum across spatial resolution, forecast horizon, data eras, and sparse heads" loading="lazy" />
+          </div>
+        </figure>
+
+        <p>This feels like a rocket climbing into orbit: the higher it goes, the more engines fire up in sequence.</p>
+
+        <p>Let's zoom in on the <em>Forecast Horizon</em> track. In NLP, we're used to one-step teacher forcing during training, always feeding the model the ground-truth token rather than its own previous prediction. WeatherNext 3 can't rely on that alone: in the later stages of training, the researchers feed the model's own predictions back into itself for up to 8 chained future steps. That forces the model to account for its own compounding errors when forecasting over long horizons.</p>
+
+        <h3 id="conclusion">Conclusion</h3>
+
+        <p>And that's it! Maybe not every single idea here (or maybe none of them) feels revolutionary on its own, yet together I find them genuinely smart, fresh and amusing. We've grown so used to reading papers built from the exact same standard recipes that seeing a system that combines less mainstream, thoughtfully engineered ideas is a real pleasure. At the very least, the authors deserve serious respect for stabilizing and training an architecture that is unusual in so many ways at once. More broadly, weather forecasting proves that mainstream deep learning recipes aren't universal: you can't just copy-paste them here and expect the same breakthroughs.</p>
+
+        <p>Deep learning is much harder, and demands far more creativity, than you might guess from reading an endless stream of posts about new RL rewards and agentic harnesses!</p>
+
+        <h3>Conclusion of the conclusion</h3>
+
+        <p>On top of all the cool math and engineering, the WeatherNext family is one of the rare AI systems that is undeniably <em>useful</em>, with a measurable, strictly positive impact on human lives. Not long ago, WeatherNext was the only model to predict a massive tropical cyclone heading for Southern Africa three days before landfall. That extra lead time gave people time to evacuate. It's hard to overestimate how many lives were saved.</p>
+
+        <figure class="article-figure">
+          <div class="figure-frame figure-photo" data-zoom="../assets/weathernext-melissa-zoom.png" data-photo="true">
+            <img src="../assets/weathernext-melissa-zoom.png" alt="Hurricane Melissa ensemble forecast tracks comparing WeatherNext, GFS, and ECMWF ENS" loading="lazy" />
+          </div>
+          <figcaption>These lines are "forecast scenarios"—WeatherNext is the only model that was dead confident about the hurricane (all purple lines are bundled together).</figcaption>
+        </figure>
+
+        <hr class="article-divider" />
+
+        <h3>Use of AI</h3>
+
+        <p>Used Gemini Neon to refine my text (it helped me to formulate some of the phrases using better, more sophisticated English) and to draw Excalidraw illustrations with NanoBanana-generated figures in them. I don't know, maybe AI is capable of writing the whole review without my participation at all, and it would be even better for the audience, but in this particular text the share is like 95/5—95% for me, 5% for AI—for visualizations and paper aggregation.</p>
+
+        <h3 id="references">References</h3>
+
+        <ul class="references-list">
+          <li>
+            Google DeepMind podcast with one of the top managers of WeatherNext 3. A good thing to watch to get the vibes, how cool this problem is and why it is inspiring.<br />
+            <a class="ref-link" href="https://www.youtube.com/watch?v=O_EWbnkjXdk" target="_blank" rel="noopener">youtube.com/watch?v=O_EWbnkjXdk</a>
+          </li>
+          <li>
+            A short, but extremely valuable talk by Marc Deisenroth, another top-level researcher from Google DeepMind, about the history of weather forecasting, to get the fundamentals.<br />
+            <a class="ref-link" href="https://www.youtube.com/watch?v=H9D0UUPZ2TY" target="_blank" rel="noopener">youtube.com/watch?v=H9D0UUPZ2TY</a>
+          </li>
+          <li>
+            The main source of truth about WeatherNext 3 (official technical report). Surprisingly, it is not too insightful to read the main section of the article (maybe just the introduction), the most interesting things, to my mind, are in the Appendix (in the body part there are a lot of technical details about evaluation mechanisms and so on).<br />
+            <a class="ref-link" href="https://arxiv.org/pdf/2609.03582" target="_blank" rel="noopener">arxiv.org/pdf/2609.03582</a>
+          </li>
+        </ul>
+
+        <nav class="article-footer-nav">
+          <a class="back-link" href="../index.html">← Back to Optimist 1938</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed figure">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    const progressEl = document.getElementById("reading-progress");
+    function updateProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressEl.style.width = pct + "%";
+    }
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+
+    const tocLinks = Array.from(document.querySelectorAll(".article-toc a"));
+    const headings = tocLinks
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    function updateToc() {
+      let current = headings[0];
+      const offset = 120;
+      for (const h of headings) {
+        if (h.getBoundingClientRect().top <= offset) {
+          current = h;
+        }
+      }
+      tocLinks.forEach((a) => {
+        a.classList.toggle("active", current && a.getAttribute("href") === "#" + current.id);
+      });
+    }
+    window.addEventListener("scroll", updateToc, { passive: true });
+    updateToc();
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+
+    document.querySelectorAll("[data-zoom]").forEach((el) => {
+      el.addEventListener("click", () => {
+        lightboxImg.src = el.getAttribute("data-zoom");
+        lightboxImg.alt = el.querySelector("img")?.alt || "";
+        lightbox.classList.toggle("photo-mode", el.getAttribute("data-photo") === "true");
+        lightbox.classList.add("open");
+      });
+    });
+
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") lightbox.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI for Science — Optimist 1938</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <nav class="article-topbar" aria-label="Back to home">
+    <a class="topbar-back" href="../index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 3.5L5.5 8L10 12.5" />
+      </svg>
+      <span>Optimist 1938</span>
+    </a>
+  </nav>
+
+  <main class="topic-shell">
+    <header class="topic-hero">
+      <div class="topic-hero-title-row">
+        <svg class="topic-hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 3h6" />
+          <path d="M10 3v5.2L5.3 16.7A2.5 2.5 0 0 0 7.45 20.5h9.1a2.5 2.5 0 0 0 2.15-3.8L14 8.2V3" />
+          <path d="M7.6 15.2c2.2-1 4.4 1 8.8 0" />
+          <path d="M18.5 4.2l.45 1.35 1.35.45-1.35.45-.45 1.35-.45-1.35-1.35-.45 1.35-.45z" fill="currentColor" stroke="none" />
+        </svg>
+        <h1 class="topic-hero-title">AI for Science</h1>
+      </div>
+
+      <div class="topic-abstract">
+        <p>"AI for Science" (meaning AI in biology, chemistry, physics, and the like) is a rather niche field—certainly not the trendiest one—yet honestly one of the most fascinating and... useful? It forces researchers to tackle challenges that are, in my view, far harder than those in ubiquitous NLP, RL, or even robotics. In the natural sciences, the dimensionality of the feature space is often vastly larger, so you can't just lean on the <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html" target="_blank" rel="noopener">"Bitter Lesson"</a> and trust that models will figure everything out given enough compute. No—as far as I can tell, AI for Science demands clever mathematical ideas like <a href="https://arxiv.org/abs/2104.13478" target="_blank" rel="noopener">equivariance</a> or <a href="https://arxiv.org/abs/2302.03660" target="_blank" rel="noopener">Riemannian flow matching</a> to actually work.</p>
+
+        <p>Perhaps the most convincing sign of this is how slow progress in the natural sciences still is compared to the breakneck advances in NLP, agents, coding, and so on. Why is that? You can't just prompt Claude to forecast the weather or invent a new drug. (Sure, I've read a few articles about <a href="https://www.anthropic.com/research/Claude-accelerates-protein-design" target="_blank" rel="noopener">Claude helping with protein discovery</a>, but its impact there feels pretty limited compared to <a href="https://deepmind.google/science/alphafold/" target="_blank" rel="noopener">AlphaFold</a>, which came out almost a decade ago.) Maybe it's a bit bold of me to say this, but in my view, AI is mostly good at things that we, as humankind, invented ourselves: language, software, and the like. As for the things we don't really understand yet—how our bodies work, what's out there in space—we can't just solve those with AI either. (It's risky to write things like this these days—who knows, tomorrow Claude might solve something crazy—but I'll be brave, I'll be brave.) That's actually kind of reassuring. Maybe there are still challenges in the world that genuinely need us—human beings—to work on?</p>
+
+        <p>Reading papers—sometimes ones that aren't even on arXiv, only published in journals like <a href="https://www.nature.com/" target="_blank" rel="noopener"><em>Nature</em></a>—about AI systems designed to discover proteins and tackle real-world problems is a breath of fresh air. By comparison, the endless stream of mainstream posts about new RL reward tricks and better prompts feels all the more tiresome. No AI slop, no unproven, brute-forced heuristics—just real math, deep, well-thought-out intuition, and genuinely mind-blowing ideas that work not simply because someone threw more compute at them, but because they're truly clever and ingenious. It's a real pleasure to read work like that, and this section is where I share that pleasure.</p>
+      </div>
+    </header>
+
+    <section class="topic-reviews" aria-labelledby="reviews-heading">
+      <h2 class="topic-reviews-heading" id="reviews-heading">Reviews</h2>
+      <div class="topic-reviews-grid">
+        <a class="post-card" href="weathernext-3.html">
+          <div class="post-card-media">
+            <img
+              src="../assets/weathernext3-cover.jpg"
+              alt="WeatherNext 3 editorial cover artwork"
+              loading="eager"
+            />
+          </div>
+          <div class="post-card-info">
+            <h3 class="post-card-title">WeatherNext 3</h3>
+            <time class="post-card-date" datetime="2026-12">December 2026</time>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
