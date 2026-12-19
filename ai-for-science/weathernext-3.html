@@ -64,8 +64,8 @@
         </ul>
 
         <figure class="article-figure">
-          <div class="figure-frame" data-zoom="../assets/diagrams/weather-ml-challenges.png">
-            <img src="../assets/diagrams/weather-ml-challenges.png" alt="Standard ML vs Weather ML challenges: multimodality and scale/uncertainty" loading="lazy" />
+          <div class="figure-frame" data-zoom="../assets/weathernext-3/ml-challenges.png">
+            <img src="../assets/weathernext-3/ml-challenges.png" alt="Standard ML vs Weather ML challenges: multimodality and scale/uncertainty" loading="lazy" />
           </div>
         </figure>
 
@@ -78,8 +78,8 @@
         <p>Then the first machine learning solutions started to appear. The pipeline looked like this:</p>
 
         <figure class="article-figure">
-          <div class="figure-frame" data-zoom="../assets/diagrams/weather-forecasting-stages.png">
-            <img src="../assets/diagrams/weather-forecasting-stages.png" alt="Traditional ML weather forecasting pipeline: Observations to Analysis to Raw Forecast to Post-processed Forecast" loading="lazy" />
+          <div class="figure-frame" data-zoom="../assets/weathernext-3/forecasting-stages.png">
+            <img src="../assets/weathernext-3/forecasting-stages.png" alt="Traditional ML weather forecasting pipeline: Observations to Analysis to Raw Forecast to Post-processed Forecast" loading="lazy" />
           </div>
         </figure>
 
@@ -96,8 +96,8 @@
         <p>Of course, this setup is far from optimal. For one thing, relying on an analysis creates a bottleneck: it's typically updated only every 6 hours, which caps how frequently we can issue fresh forecasts. The real dream is a single multimodal architecture that ingests raw observations directly and predicts weather across the entire globe in one go, skipping both the analysis and post-processing stages.</p>
 
         <figure class="article-figure">
-          <div class="figure-frame" data-zoom="../assets/diagrams/weather-forecasting-dream.png">
-            <img src="../assets/diagrams/weather-forecasting-dream.png" alt="End-to-end dream: raw observations directly to multimodal global forecasts" loading="lazy" />
+          <div class="figure-frame" data-zoom="../assets/weathernext-3/forecasting-dream.png">
+            <img src="../assets/weathernext-3/forecasting-dream.png" alt="End-to-end dream: raw observations directly to multimodal global forecasts" loading="lazy" />
           </div>
         </figure>
 
@@ -121,8 +121,8 @@
         <p>Earlier architectures were locked into outputting the exact same object they took in—the same grid at the exact same resolution. WeatherNext 3 breaks out of that box: from one shared latent representation, it can decode into grids at different resolutions, continuous point forecasts at arbitrary coordinates (down to 0.05°), or dedicated tropical cyclone tracks. That means we no longer need a separate physics engine to interpolate between grid cells or a standalone "hurricane predictor." WeatherNext 3 handles all of these natively, which is a massive leap ahead.</p>
 
         <figure class="article-figure">
-          <div class="figure-frame" data-zoom="../assets/diagrams/weathernext3-multimodal-io.png">
-            <img src="../assets/diagrams/weathernext3-multimodal-io.png" alt="WeatherNext 3 multimodal inputs, icosahedral latent sphere, and multimodal outputs" loading="lazy" />
+          <div class="figure-frame" data-zoom="../assets/weathernext-3/multimodal-io.png">
+            <img src="../assets/weathernext-3/multimodal-io.png" alt="WeatherNext 3 multimodal inputs, icosahedral latent sphere, and multimodal outputs" loading="lazy" />
           </div>
         </figure>
 
@@ -138,8 +138,8 @@
         <p>Last but not least, WeatherNext 3 uses small, separate encoders for each modality rather than one giant unified encoder. It's a simple but clever trick: adding a new modality later just means training its own lightweight encoder while keeping everything else untouched.</p>
 
         <figure class="article-figure">
-          <div class="figure-frame" data-zoom="../assets/diagrams/weathernext3-skip-encoders.png">
-            <img src="../assets/diagrams/weathernext3-skip-encoders.png" alt="WeatherNext 3 separate modality encoders and high-resolution skip connections" loading="lazy" />
+          <div class="figure-frame" data-zoom="../assets/weathernext-3/skip-encoders.png">
+            <img src="../assets/weathernext-3/skip-encoders.png" alt="WeatherNext 3 separate modality encoders and high-resolution skip connections" loading="lazy" />
           </div>
         </figure>
 
@@ -157,8 +157,8 @@
         <p>Given the sheer scale and variety of data the model has to absorb, training techniques deserve their own section. First—and this idea will feel familiar from mainstream DL—the authors use progressive-resolution training: they start cheaply on coarse, low-resolution analyses to learn the broad laws of atmospheric dynamics, then progressively fine-tune on finer grids and raw observations. What's genuinely impressive is how Google DeepMind synchronized four separate schedules: spatial resolution, time-step/rollout horizon, data eras (different datasets), and frozen-backbone sparse heads into one 10-stage recipe without destabilizing training.</p>
 
         <figure class="article-figure">
-          <div class="figure-frame" data-zoom="../assets/diagrams/weathernext3-training-curriculum.png">
-            <img src="../assets/diagrams/weathernext3-training-curriculum.png" alt="WeatherNext 3 10-stage training curriculum across spatial resolution, forecast horizon, data eras, and sparse heads" loading="lazy" />
+          <div class="figure-frame" data-zoom="../assets/weathernext-3/training-curriculum.png">
+            <img src="../assets/weathernext-3/training-curriculum.png" alt="WeatherNext 3 10-stage training curriculum across spatial resolution, forecast horizon, data eras, and sparse heads" loading="lazy" />
           </div>
         </figure>
 
@@ -177,8 +177,8 @@
         <p>On top of all the cool math and engineering, the WeatherNext family is one of the rare AI systems that is undeniably <em>useful</em>, with a measurable, strictly positive impact on human lives. Not long ago, WeatherNext was the only model to predict a massive tropical cyclone heading for Southern Africa three days before landfall. That extra lead time gave people time to evacuate. It's hard to overestimate how many lives were saved.</p>
 
         <figure class="article-figure">
-          <div class="figure-frame figure-photo" data-zoom="../assets/weathernext-melissa-zoom.png" data-photo="true">
-            <img src="../assets/weathernext-melissa-zoom.png" alt="Hurricane Melissa ensemble forecast tracks comparing WeatherNext, GFS, and ECMWF ENS" loading="lazy" />
+          <div class="figure-frame figure-photo" data-zoom="../assets/weathernext-3/melissa-zoom.png" data-photo="true">
+            <img src="../assets/weathernext-3/melissa-zoom.png" alt="Hurricane Melissa ensemble forecast tracks comparing WeatherNext, GFS, and ECMWF ENS" loading="lazy" />
           </div>
           <figcaption>These lines are "forecast scenarios"—WeatherNext is the only model that was dead confident about the hurricane (all purple lines are bundled together).</figcaption>
         </figure>
