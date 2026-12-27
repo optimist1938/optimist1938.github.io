@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evolution of Chess Engines — Optimist 1938</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <nav class="article-topbar" aria-label="Back to home">
+    <a class="topbar-back" href="../index.html">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 3.5L5.5 8L10 12.5" />
+      </svg>
+      <span>Optimist 1938</span>
+    </a>
+  </nav>
+
+  <main class="article-shell">
+    <header class="article-header">
+      <a class="article-eyebrow" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" />
+          <path d="M16 8L2 22" />
+          <path d="M17.5 15H9" />
+        </svg>
+        <span>Position Essays</span>
+      </a>
+      <h1 class="article-title">Evolution of Chess Engines</h1>
+      <p class="article-date"><time datetime="2026-12">December 2026</time></p>
+    </header>
+
+    <div class="article-layout">
+      <aside class="article-toc" aria-label="Contents">
+        <ul>
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#two-step-instructions">How to blow everything up</a></li>
+          <li><a href="#pace-the-frontier">Pace the frontier</a></li>
+          <li><a href="#deep-learning">Deep Learning is here!</a></li>
+          <li><a href="#bitterest-lesson">The bitterest lesson</a></li>
+          <li><a href="#done-thinking">We're done thinking</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+          <li><a href="#references">References</a></li>
+        </ul>
+      </aside>
+
+      <article class="article-body">
+        <h2 id="introduction">Introduction</h2>
+
+        <p>Nowadays people on Twitter are spending more and more time trying to predict the fate of mankind based on the challenges chess players had to overcome when computers surpassed them by a wide margin. Social networks are flooded with "hot takes" about chess being more popular today than at any point in history, about engines playing lifeless games with no intrigue and no blunders ever made, and grandmasters enjoying competition and the beauty of tricky, brilliant moves more than ever. I don't want to be another "Twitter expert", one in a krillion, proposing my unbelievably creative ideas about mathematics going the way of board games. However, I believe this is still a very captivating topic, worth taking a deep dive into. Is chess solved? Or are we simply shifting from a contest between players to an engineering (human-driven) race building the next machine, more capable than the previous one? A guy named CLAUDE Shannon in the 1950s tried to make no mistakes and figure out how close a good chess engine is to an "AGI" we're talking non-stop about these days. Can we think of advances in "chess automation" as an important, defining step toward the era of "LLMs"? Or was CLAUDE wrong in treating chess as a proxy metric of intelligence? And if he was, shouldn't we refine our understanding of the future based on his misjudgments? And what about us? Can we derive some biological bounds: what is the max Elo physically possible, what is the point where we are just unable to even grasp the logic behind the moves played by computers?</p>
+
+        <p>To answer these questions, I think we need to trace the evolution of chess engines: whether their path resembles the development of AI systems (which would justify comparing humanity's fate to that of chess players), what the "bitter lessons" in this domain are, and where the limits of recursive self-improvement lie. Let's begin!</p>
+
+        <h2 id="two-step-instructions">How to blow everything up: two-step instructions</h2>
+
+        <p>To my mind, there is no task easier than blowing everything up. The recipe is so simple that even an average X user is able to wrap their head around it:</p>
+
+        <ol>
+          <li>Think about thinking, the nature of it</li>
+          <li>Scale</li>
+        </ol>
+
+        <p>We've done it recently: generative pre-trained transformers and scaling laws. However, it was not the first time people took advantage of that simple idea: in the 1950s Claude Shannon did the same thing with chess.</p>
+
+        <p>Think of a chess player. It is common to imagine them "calculating": playing out moves in their heads, finding the optimal response, and repeating the loop up to the limit of variations they can juggle at once. Can't we make a computer do the same thing? Imagine the board as a node in the graph:</p>
+
+        <figure class="article-figure article-figure-small">
+          <div class="figure-frame" data-zoom="../assets/chess-engine-evolution/game-tree-step-1-node.png">
+            <img src="../assets/chess-engine-evolution/game-tree-step-1-node.png" alt="Step 1: Board to Node" loading="lazy" />
+          </div>
+          <figcaption>Step 1: Board → Node</figcaption>
+        </figure>
+
+        <p>Make a move, create a new node, and draw an edge:</p>
+
+        <figure class="article-figure article-figure-compact">
+          <div class="figure-frame" data-zoom="../assets/chess-engine-evolution/game-tree-step-2-move.png">
+            <img src="../assets/chess-engine-evolution/game-tree-step-2-move.png" alt="Step 2: Make a move to create a new node and edge" loading="lazy" />
+          </div>
+          <figcaption>Step 2: Make a move → New node + Edge</figcaption>
+        </figure>
+
+        <p>Keep going, branching out into a wide and deep "game tree":</p>
+
+        <figure class="article-figure">
+          <div class="figure-frame" data-zoom="../assets/chess-engine-evolution/game-tree-step-3-tree.png">
+            <img src="../assets/chess-engine-evolution/game-tree-step-3-tree.png" alt="Step 3: Repeat to build a wide and deep game tree" loading="lazy" />
+          </div>
+          <figcaption>Step 3: Repeat → Wide &amp; deep game tree</figcaption>
+        </figure>
+
+        <p>When you're done, use an arbitrary evaluation function, score the leaves, and find a path resulting in a better score: choose the max score when it's your move, and the min score when it's your opponent's (assuming optimal resistance).</p>
+
+        <figure class="article-figure">
+          <div class="figure-frame" data-zoom="../assets/chess-engine-evolution/game-tree-step-4-minimax-tree.png">
+            <img src="../assets/chess-engine-evolution/game-tree-step-4-minimax-tree.png" alt="Step 4: Minimax bubbling min and max scores up from leaves" loading="lazy" />
+          </div>
+          <figcaption>Step 4: Minimax (bubble min / max up from leaves)</figcaption>
+        </figure>
+
+        <p>That's it! We (not we, actually, Claude Shannon) have completed the first step: thinking about the nature of chess. Now, let's find a way to scale it.</p>
+
+        <p>Obviously, using the eval function on every leaf isn't tractable: at any depth strong enough to challenge real players, you'd have to call it $35^d$ times (35 is the average number of legal moves at each step, and $d$ is the "thinking depth"). So we need to prune the game tree to scale this idea until it really starts cooking. The trick is surprisingly simple: track lower and upper bounds (alpha and beta) as you search. Because your opponent minimizes the score, evaluating just one leaf in a new branch already gives you an upper bound ("this or worse") on what that branch can yield. If that upper bound is already worse than a move you found earlier, you can prune the rest of the subtree immediately.</p>
+
+        <figure class="article-figure">
+          <div class="figure-frame" data-zoom="../assets/chess-engine-evolution/alpha-beta-pruning.png">
+            <img src="../assets/chess-engine-evolution/alpha-beta-pruning.png" alt="Alpha-Beta Pruning cutting branches that cannot beat alpha" loading="lazy" />
+          </div>
+          <figcaption>Alpha-Beta Pruning: cut branches that can't beat alpha</figcaption>
+        </figure>
+
+        <p>The exact same logic applies to your opponent's turn in reverse, using lower bounds. This process is called "alpha-beta pruning": with good move ordering, it cuts $35^d$ down to roughly $35^{d/2}$ (doubling search depth for the same compute), and it is still the core of modern SOTA engines like Stockfish today.</p>
+
+        <p>We're basically done! What's left is to wait a few decades for the right amount of compute to arrive, and scale! In the 1990s, the famous Deep Blue machine appeared and in an intense fight beat the reigning World #1, Garry Kasparov, 3.5–2.5, while evaluating ~200 million positions per second. Deep Blue used exactly that algorithm I described, with a hand-written evaluation function. It was essentially a weighted sum of ~8,000 heuristics (baked into custom chips), scoring the position based on factors like how well pieces are developed, etc.</p>
+
+        <h2 id="pace-the-frontier">Guys, we need to pace the frontier</h2>
+
+        <p>What happened next is, I think, the most interesting part. This is what we're all so worried about: the world after superhuman intelligence. People experienced a real impact only in 2005, when the most advanced chess engines were open-sourced and became easy to run on personal computers. There was a short era of symbiosis, where human intuition combined with computer-level calculation capabilities beat raw engines; however, quite soon machines became leagues ahead of every human being (around 100 Elo ahead, and today it is about 1000 Elo), and collaboration with us turned out to be useless for the computer. But chess is not dead. Still!</p>
+
+        <p>Of course, it is a reassuring fact, but maybe it is not as rosy as we'd like it to be. Honestly (Gemini said I'm wrong, btw), it is impossible to compare people interested in chess today with folks playing this incredible game in the era of human exceptionalism. Back then great skills in chess were a sign of a very sophisticated person, like a scientist. For instance, Mikhail Botvinnik, the best player for a long period of time, was also a physicist, a well-regarded electrical engineer in the USSR. Today it is different. In some way, chess is no longer a science, training our minds to tackle universe-level mysteries; it is just a sport. Because of the computers, chess players have to invest too much time and energy in memorizing endless openings and lines, spending hours with Stockfish training them, showing the best, alien-level moves. I think chess is no longer a "fitness club" for the brain, sharpening the mental tools needed for scientific progress; it is a pure competition, just like football or basketball. Modern chess players don't need math, physics, or anything like that: they contribute only to the game itself. For the sake of being the best. A sport! Is it a bad thing? No, of course not. But there is something very different about <em>this</em> chess. It is no longer that version we had when computers were unable to outsmart us, it requires new skills and attracts new people.</p>
+
+        <p>But we got a bit sidetracked. Why is chess not dead? Why doesn't everyone just cheat until suspicion kills the game? Mainly because we are great at building machines far smarter than we are, yet completely unable to "pace the frontier" and build one at our own level. It is basically impossible to make Stockfish or any other chess engine naturally "dumber". Of course, we can limit the depth of a game tree, we can inject some noise, but it is not in any way close to how we think; this is artificial. We have no idea how to build a "human-level" machine. Isn't it ironic? There are some deep-learning-based alignment attempts (which we'll cover later in this review), but they are far from perfect. For chess it is actually a miracle. It saved the game. As people can cheat only using superhuman intelligence, it is quite easy to detect that kind of fraud using statistics. So, people do not cheat. Maybe this is a bit of a naive view of the state of the chess world, but this is how I see it, so please, contact me if I'm wrong.</p>
+
+        <p>Wrapping it all up, what can we actually learn from the impact superintelligence had on the chess world? Here are the defining keystones:</p>
+
+        <ol>
+          <li><strong>Very smart chess engines became open source, so everyone is on equal footing, with the same amount of power.</strong> Maybe this is not a thing for general AI developing now, as chess engines have little impact on the economy, but I think it is still important: only when Deep Blue-like systems reached PCs did they start to influence the game of chess. Before, when it was an "internal" model, it was more about anxiety and people screaming on the X of that time.</li>
+          <li><strong>Being able to build superintelligence while completely failing to mimic human behavior gave people a reason to compete: machines did not make all of us equally clever and talented, they just gave us the "ground truth".</strong> It is like a new God. We had Gods before, didn't we? Chess players are just back in ancient times, where people (according to Holy books) could interact with superhuman creatures, that were able to bring dead people back to life, knew everything, but, most importantly, didn't hand us everything at once and didn't take away our free will.</li>
+        </ol>
+
+        <h2 id="deep-learning">Deep Learning is here!</h2>
+
+        <p>In 2017 AlphaZero was released. It was a landmark proof of concept for deep RL: black-box AI tools, built with RL pipelines, showed that they are able to compete with previous generations of "thinking systems". What's interesting is that it was built purely upon self-play: there were no hand-crafted heuristics as in previous alpha-beta engines, no human knowledge went into training AlphaZero. This is what we are now used to, the famous Bitter Lesson: raw compute beats feature engineering. First, pruned trees outsmarted grandmasters; now they were about to get replaced by an even more autonomous and less interpretable tool.</p>
+
+        <p>Let's look under the hood of AlphaZero. At its core, it is an MCTS (Monte Carlo tree search) algorithm. It uses a ResNet-like architecture that takes a rolling window of the last 8 board states and predicts two things based on that information: a distribution over possible next moves, and a probability of you winning the game.</p>
+
+        <figure class="article-figure">
+          <div class="figure-frame" data-zoom="../assets/chess-engine-evolution/alphazero-architecture.png">
+            <img src="../assets/chess-engine-evolution/alphazero-architecture.png" alt="AlphaZero Network: board history in, policy and value heads out" loading="lazy" />
+          </div>
+          <figcaption>AlphaZero Network: Board History In → Policy &amp; Value Out</figcaption>
+        </figure>
+
+        <p>Here is how it works:</p>
+
+        <ol>
+          <li>
+            <strong>Start from the root and walk down (Selection):</strong> Beginning at the current board (the root), descend through the tree until you hit an unexpanded leaf node. At each step along the way, compute a score for every legal move:
+            $$\text{score}(\text{move}) = \underbrace{Q}_{\text{avg win rate}} + c \cdot \underbrace{P}_{\text{policy}} \cdot \frac{\sqrt{N_{\text{parent}}}}{1 + N_{\text{move}}}$$
+            where $Q$ is the average win rate across all simulations that have passed through this move so far, $P$ is the neural net's prior policy for this move, and $N_{\text{parent}}$ and $N_{\text{move}}$ are the visit counts of the current node and that move.
+          </li>
+          <li><strong>Evaluate and expand the leaf:</strong> Once you reach an unexpanded node, run the ResNet on it once to get its policy $P$ over all legal replies and its predicted win probability $V$.</li>
+          <li><strong>Back it up to the root:</strong> Walk back up the exact path you took from the root to this leaf. At each edge along the way, increment $N$ and update $Q$ with the new value, flipping the win probability at every turn (since your opponent's win is your loss).</li>
+          <li><strong>Repeat and play:</strong> Run steps 1 to 3 for a fixed budget of simulations. Once you're done, play the move at the root with the highest visit count $N$ (not the highest $Q$, since $N$ naturally reflects moves that both look good and held up under heavy search).</li>
+        </ol>
+
+        <figure class="article-figure">
+          <div class="figure-frame" data-zoom="../assets/chess-engine-evolution/alphazero-mcts.png">
+            <img src="../assets/chess-engine-evolution/alphazero-mcts.png" alt="AlphaZero MCTS: PUCT search with neural leaf evaluation" loading="lazy" />
+          </div>
+          <figcaption>AlphaZero MCTS: PUCT Search + Neural Leaf Evaluation</figcaption>
+        </figure>
+
+        <p>This approach helped to drastically reduce the number of evaluations and tree depth: AlphaZero evaluated only ~80 thousand positions per second, while Stockfish had to crunch ~70 million positions per second. AlphaZero's tree search relied on learned intuition: a much more intensive form of pruning.</p>
+
+        <p>Another milestone in DL 4 chess is ChessFormer. The idea is close to AlphaZero, except it swaps the ResNet for a Transformer. It is commonplace in modern DL, so I don't think there is much to say about that shift. ResNet required stacking many layers in order to make receptive fields of neurons wide enough, while with a Transformer we can think of each grid cell as a token and compute self-attention. Result: better metrics and fewer parameters.</p>
+
+        <figure class="article-figure">
+          <div class="figure-frame" data-zoom="../assets/chess-engine-evolution/chessformer-attention.png">
+            <img src="../assets/chess-engine-evolution/chessformer-attention.png" alt="ChessFormer comparing 3x3 convolutions to 64-square self-attention" loading="lazy" />
+          </div>
+          <figcaption>ChessFormer: 3×3 Convolutions vs. 64-Square Self-Attention</figcaption>
+        </figure>
+
+        <p>However, AlphaZero and its descendants are not SOTA (they were, actually, for a short period of time, but then new ideas we're going to talk about returned the crown to Stockfish). That's because running inference on them requires GPUs (not something every PC has), and each neural evaluation is too slow to search as deeply as Stockfish. Maybe this rivalry between AlphaZero and Stockfish mirrors tabular ML: TabDL keeps closing the gap, yet gradient-boosted trees still dominate.</p>
+
+        <p>But the impact of AlphaZero-like technologies is still tremendous. AlphaZero plays a new, much more creative and interesting version of chess. In 2017, when it was released, people were impressed by the <a href="https://deepmind.google/blog/alphazero-shedding-new-light-on-chess-shogi-and-go/" target="_blank" rel="noopener">sacrifices</a> this engine was able to make in order to win, and new chess strategies emerged.</p>
+
+        <p>More than that, maybe DL engines are the reason chess has become so much more popular: we finally got a tool to tune engines to a specific Elo (though it still doesn't work perfectly). Because these models are neural nets, you can train them with cross-entropy on real human games to mimic how people actually play. So, the chess community does its best at building <a href="https://github.com/CSSLab/maia2" target="_blank" rel="noopener">user-friendly engines</a>: machines people can play against and actually beat in a tense game, getting not just the best moves, but ideas tailored to a student's skill. Isn't it amazing? For the first time, we are building genuinely "human-level" chess bots (at least 20 years after we were able to build superintelligence!!). It has become much easier to start learning chess.</p>
+
+        <h2 id="bitterest-lesson">The bitterest lesson</h2>
+
+        <p>This autumn decision models emerged; you've probably heard about them. TypeSafe AI, a pioneer in that field, has a <a href="https://typesafe.ai/blog/bitterest-lesson" target="_blank" rel="noopener">great article</a>, where the authors of Jev, one of the first decision models, shared their thoughts on the direction AI systems are developing in. In short, they claimed that we shouldn't rely that much on raw compute and just increase the scale. "You get what you optimize for": different systems need different training recipes and objectives; you can't tune a single model for everything at once. Trying to just add more GPUs results in very inefficient models, spending tons of compute on tasks that can be solved far more cheaply.</p>
+
+        <figure class="article-figure article-figure-compact">
+          <div class="figure-frame figure-photo" data-zoom="../assets/chess-engine-evolution/typesafe-bitterest-lesson-triangle.png" data-photo="true">
+            <img src="../assets/chess-engine-evolution/typesafe-bitterest-lesson-triangle.png" alt="TypeSafe AI: The Bitterest Lesson triangle" loading="lazy" />
+          </div>
+          <figcaption>From TypeSafe AI's "The Bitterest Lesson"</figcaption>
+        </figure>
+
+        <p>Actually, chess had the same "bitterest lesson", but much earlier. In 2018, just a year after the release of AlphaZero, a new paradigm, called NNUE (Efficiently Updatable Neural Networks), emerged. The idea was quite simple (just like in decision models): when you make a move in chess, 62 out of 64 squares do not change at all. Thus, we can represent the board as a huge, ultra-sparse binary vector (encoding where every piece sits relative to the king). Because the first layer is just a linear projection into a hidden vector, computing the child board's hidden vector is trivial: the CPU takes the parent's vector, subtracts the one weight column for the square the piece left, and adds the one column for the square it landed on, a 20-nanosecond vector operation. We need to compute a full embedding of the board only once, for the root.</p>
+
+        <figure class="article-figure">
+          <div class="figure-frame" data-zoom="../assets/chess-engine-evolution/stockfish-nnue.png">
+            <img src="../assets/chess-engine-evolution/stockfish-nnue.png" alt="Stockfish NNUE incremental O(1) vector update instead of full matrix multiplication" loading="lazy" />
+          </div>
+          <figcaption>Stockfish NNUE: O(1) Vector Update Instead of MatMul</figcaption>
+        </figure>
+
+        <p>The NNUE technique was added to Stockfish in 2020. It gave Stockfish an instant ~100 Elo boost: basically, it was the same old alpha-beta tree search, but with an evaluation function powered by a lightweight DL model. Do the right task: update only what changed on the move, instead of re-encoding the whole board. These tiny MLPs are still the best in the world of chess engines: they run fast on a modest CPU and pair with the depth provided by the alpha-beta algorithm.</p>
+
+        <p>Think about it: the exact same bitterest lesson hitting LLMs today already played out in chess six years ago. It's tempting to predict the future of general AI based on chess lessons that we haven't experienced in other domains yet.</p>
+
+        <h2 id="done-thinking">We're done thinking</h2>
+
+        <p>I think an amusing example of AI in chess is the 2024 "treeless" DeepMind chess engine. It is a plain 270M-parameter transformer distilled from 15 billion Stockfish evaluations, casually scoring every legal move in a single forward pass with zero search. Zero interpretability. Doesn't that sound familiar? We take a system we already don't fully understand (Stockfish) and train an even more opaque model on top of it that skips all the explicit thinking, takes a few latent logical steps and outputs the answer. We have no idea what the motivation is behind its move, and we have zero control over it. For some reason, the "treeless" transformer is not SOTA; it is only grandmaster level. Maybe people simply have no interest in tuning it, or maybe (which gives some hope), the strategy of recursive self-improvement is a dead end, and building one superhuman system on top of another can't easily increase the overall intelligence. What do you think?</p>
+
+        <h2 id="conclusion">Conclusion</h2>
+
+        <p>Here is the diagram of how chess has developed over time:</p>
+
+        <figure class="article-figure">
+          <div class="figure-frame" data-zoom="../assets/chess-engine-evolution/chess-engine-evolution-map.png">
+            <img src="../assets/chess-engine-evolution/chess-engine-evolution-map.png" alt="140 Years of Chess: Humans, Search Trees, and Neural Networks" loading="lazy" />
+          </div>
+          <figcaption>140 Years of Chess: Humans, Search Trees &amp; Neural Networks</figcaption>
+        </figure>
+
+        <p>And, just for fun (may be mistakes), the same for AI:</p>
+
+        <figure class="article-figure">
+          <div class="figure-frame" data-zoom="../assets/chess-engine-evolution/ai-progress-evolution-map.png">
+            <img src="../assets/chess-engine-evolution/ai-progress-evolution-map.png" alt="2,300 Years of Human Science vs. 75 Years of AI" loading="lazy" />
+          </div>
+          <figcaption>2,300 Years of Human Science vs. 75 Years of AI</figcaption>
+        </figure>
+
+        <p>That's it! What do you think about this review? Have we answered even a fraction of the questions from the introduction? While preparing to write this report, I read a very old Claude Shannon article, written in 1950 and called <a href="https://web.stanford.edu/class/sts145/Library/shannon1950.pdf" target="_blank" rel="noopener">"A Chess-Playing Machine"</a>. In it, he shared a high-level idea for building those kinds of machines, and, even more intriguingly, tried to answer this philosophical question: "Electronic computers can be set up to play a fairly strong game, raising the question of whether they can 'think'." This is how he ends his article:</p>
+
+        <blockquote class="editorial-quote">
+          <p>The Gordian question, more easily raised than answered, is: Does a chess-playing machine of this type "think"? The answer depends entirely on how we define thinking. Since there is no general agreement as to the precise connotation of this word, the question has no definite answer. From a behavioristic point of view, the machine acts as though it were thinking. It has always been considered that skillful chess play requires the reasoning faculty. If we regard thinking as a property of external actions rather than internal method the machine is surely thinking.</p>
+          <p>The thinking process is considered by some psychologists to be essentially characterized by the following steps: various possible solutions of a problem are tried out mentally or symbolically without actually being carried out physically; the best solution is selected by a mental evaluation of the results of these trials; and the solution found in this way is then acted upon. It will be seen that this is almost an exact description of how a chess-playing computer operates, provided we substitute "within the machine" for "mentally."</p>
+          <p>On the other hand, the machine does only what it has been told to do. It works by trial and error, but the trials are trials that the program designer ordered the machine to make, and the errors are called errors because the evaluation function gives these variations low ratings. The machine makes decisions, but the decisions were envisaged and provided for at the time of design. In short, the machine does not, in any real sense, go beyond what was built into it. The situation was nicely summarized by Torres y Quevedo, who, in connection with his end-game machine, remarked: "The limits within which thought is really necessary need to be better defined... the automaton can do many things that are popularly classed as thought."</p>
+          <footer>
+            <cite>Claude E. Shannon</cite>, "A Chess-Playing Machine," <em>Scientific American</em>, Vol. 182, No. 2 (February 1950)
+          </footer>
+        </blockquote>
+
+        <p>More than 75 years have passed since his paper, but we still have almost the same questions, and we have made almost no progress in answering them! I think Claude leaned toward believing that a great chess machine would bring us close to general intelligence; however, our experience showed that this is wrong: the classical methods that actually conquered chess (alpha-beta trees) have almost nothing in common with LLMs. So, it was completely wrong to think that by learning to play chess we can learn how to solve math and write code. And now, when we see Claude (how many layers of "Claude" are there?) Model 7 solving math problems, is it valid to extrapolate those capabilities to general intelligence and overtaking us humans in every domain? Or are we making the same bitter mistake (how many layers of "bitterness" are there?) that Claude made in 1950: extrapolating general intelligence from a handful of very hard, sophisticated examples, but still... nothing more than examples?</p>
+
+        <hr class="article-divider" />
+
+        <h3 id="use-of-ai">Use of AI</h3>
+
+        <p>This time I tried to minimize my AI usage as much as possible. In my previous review I relied heavily on AI for building visualizations. A couple of days after publishing it, I re-read it and thought that some of the visual content was completely meaningless: visuals should add something, not just summarize the text. So, I thought it was not right to outsource visualization to Gemini Neon and sketched a rough draft of every diagram myself, then asked Neon to polish it. For instance, this is what the "progress" summary looked like:</p>
+
+        <figure class="article-figure article-figure-compact">
+          <div class="figure-frame figure-photo" data-zoom="../assets/chess-engine-evolution/hand-drawn-sketch.png" data-photo="true">
+            <img src="../assets/chess-engine-evolution/hand-drawn-sketch.png" alt="Original hand-drawn rough sketch of the chess and AI progress chart" loading="lazy" />
+          </div>
+          <figcaption>Original hand-drawn sketch of the progress chart</figcaption>
+        </figure>
+
+        <p>Also, I've heard that Gemini Neon is multimodal, and tried to record a video of me reviewing his diagrams, pointing at different parts of the image. But, for some reason, Neon wasn't able to process the video and extract my feedback from it ):</p>
+
+        <h3 id="references">References</h3>
+
+        <p class="ref-group-heading">Foundations &amp; Classical Search</p>
+        <ul class="references-list">
+          <li>
+            <strong>Claude E. Shannon (1950), "A Chess-Playing Machine"</strong> (<em>Scientific American</em>, Vol. 182, No. 2): Shannon's accessible 1950 essay on tree search, evaluation functions, and whether a chess machine can "think".<br />
+            <a class="ref-link" href="https://web.stanford.edu/class/sts145/Library/shannon1950.pdf" target="_blank" rel="noopener">web.stanford.edu/class/sts145/Library/shannon1950.pdf</a>
+          </li>
+          <li>
+            <strong>Claude E. Shannon (1950), "Programming a Computer for Playing Chess"</strong> (<em>Philosophical Magazine</em>): the full technical paper introducing minimax search and static board evaluation.<br />
+            <a class="ref-link" href="https://archive.computerhistory.org/projects/chess/related_materials/text/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon/2-0%20and%202-1.Programming_a_computer_for_playing_chess.shannon.062303002.pdf" target="_blank" rel="noopener">archive.computerhistory.org/.../Programming_a_computer_for_playing_chess.shannon.pdf</a>
+          </li>
+          <li>
+            <strong>Chess Programming Wiki, Alpha-Beta Search</strong>: reference on alpha-beta pruning, move ordering, and search-tree bounds.<br />
+            <a class="ref-link" href="https://www.chessprogramming.org/Alpha-Beta" target="_blank" rel="noopener">chessprogramming.org/Alpha-Beta</a>
+          </li>
+        </ul>
+
+        <p class="ref-group-heading">Deep Learning, Self-Play &amp; Human Alignment</p>
+        <ul class="references-list">
+          <li>
+            <strong>David Silver et al., DeepMind (2017), "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm"</strong> (arXiv:1712.01815): the AlphaZero paper (ResNet policy-value network + PUCT MCTS).<br />
+            <a class="ref-link" href="https://arxiv.org/abs/1712.01815" target="_blank" rel="noopener">arxiv.org/abs/1712.01815</a>
+          </li>
+          <li>
+            <strong>Google DeepMind (2018), "AlphaZero: Shedding new light on chess, shogi, and Go"</strong>: overview of AlphaZero's creative play and positional sacrifices.<br />
+            <a class="ref-link" href="https://deepmind.google/blog/alphazero-shedding-new-light-on-chess-shogi-and-go/" target="_blank" rel="noopener">deepmind.google/blog/alphazero-shedding-new-light-on-chess-shogi-and-go</a>
+          </li>
+          <li>
+            <strong>Daniel Monroe, Philip Chalmers et al. (2024), "Mastering Chess with a Transformer Model"</strong> (arXiv:2409.12272): ChessFormer / Leela Chess Zero BT4 with 64-square tokenization and Smolgen attention bias (see also the <a href="https://lczero.org/blog/2024/02/transformer-progress/" target="_blank" rel="noopener">Lc0 Transformer Progress</a> blog).<br />
+            <a class="ref-link" href="https://arxiv.org/abs/2409.12272" target="_blank" rel="noopener">arxiv.org/abs/2409.12272</a>
+          </li>
+          <li>
+            <strong>CSSLab, University of Toronto (2024), Maia-2</strong>: neural chess models trained on human games to match specific Elo levels.<br />
+            <a class="ref-link" href="https://github.com/CSSLab/maia2" target="_blank" rel="noopener">github.com/CSSLab/maia2</a>
+          </li>
+        </ul>
+
+        <p class="ref-group-heading">The Bitterest Lesson &amp; NNUE</p>
+        <ul class="references-list">
+          <li>
+            <strong>TypeSafe AI (2026), "The Bitterest Lesson"</strong>: on decision models (Jev), optimizing for the right objective, and why raw scale alone is not enough.<br />
+            <a class="ref-link" href="https://typesafe.ai/blog/bitterest-lesson" target="_blank" rel="noopener">typesafe.ai/blog/bitterest-lesson</a>
+          </li>
+          <li>
+            <strong>Official Stockfish Team, Stockfish NNUE Architecture &amp; Quantization Specification</strong> (and <a href="https://www.chessprogramming.org/NNUE" target="_blank" rel="noopener">Chess Programming Wiki: NNUE</a>): sparse king-relative inputs, incremental accumulator updates, and quantized CPU inference.<br />
+            <a class="ref-link" href="https://github.com/official-stockfish/nnue-pytorch/blob/master/docs/nnue.md" target="_blank" rel="noopener">github.com/official-stockfish/nnue-pytorch/blob/master/docs/nnue.md</a>
+          </li>
+        </ul>
+
+        <p class="ref-group-heading">Searchless / Amortized Planning</p>
+        <ul class="references-list">
+          <li>
+            <strong>Anian Ruoss et al., Google DeepMind (2024), "Amortized Planning with Large-Scale Transformers: A Case Study on Chess"</strong> (arXiv:2402.04494): the 270M-parameter "treeless" transformer distilled from 15 billion Stockfish evaluations, reaching grandmaster strength with zero search.<br />
+            <a class="ref-link" href="https://arxiv.org/abs/2402.04494" target="_blank" rel="noopener">arxiv.org/abs/2402.04494</a>
+          </li>
+        </ul>
+
+        <nav class="article-footer-nav">
+          <a class="back-link" href="../index.html">← Back to Optimist 1938</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed figure">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.querySelector('.article-body'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+  <script>
+    const progressEl = document.getElementById("reading-progress");
+    function updateProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressEl.style.width = pct + "%";
+    }
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+
+    const tocLinks = Array.from(document.querySelectorAll(".article-toc a"));
+    const headings = tocLinks
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    function updateToc() {
+      let current = headings[0];
+      const offset = 120;
+      for (const h of headings) {
+        if (h.getBoundingClientRect().top <= offset) {
+          current = h;
+        }
+      }
+      tocLinks.forEach((a) => {
+        a.classList.toggle("active", current && a.getAttribute("href") === "#" + current.id);
+      });
+    }
+    window.addEventListener("scroll", updateToc, { passive: true });
+    updateToc();
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+
+    document.querySelectorAll("[data-zoom]").forEach((el) => {
+      el.addEventListener("click", () => {
+        lightboxImg.src = el.getAttribute("data-zoom");
+        lightboxImg.alt = el.querySelector("img")?.alt || "";
+        lightbox.classList.toggle("photo-mode", el.getAttribute("data-photo") === "true");
+        lightbox.classList.add("open");
+      });
+    });
+
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") lightbox.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

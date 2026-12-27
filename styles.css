@@ -162,7 +162,7 @@ body::before {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 28px;
 }
 
 .topic-pill {
@@ -640,6 +640,87 @@ body::before {
   max-width: var(--wide);
   margin: 2.6rem auto;
   padding: 0;
+}
+
+.article-figure.article-figure-compact {
+  max-width: 560px;
+}
+
+.article-figure.article-figure-small {
+  max-width: 320px;
+}
+
+/* Minimalistic editorial blockquote (e.g. Claude Shannon 1950) */
+.editorial-quote {
+  position: relative;
+  max-width: var(--measure);
+  margin: 2.6rem auto;
+  padding: 0.35rem 0 0.35rem 1.85rem;
+  border-left: 2px solid rgba(45, 138, 224, 0.45);
+}
+
+.editorial-quote::before {
+  content: "\201C";
+  position: absolute;
+  left: 1.55rem;
+  top: -1.15rem;
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  line-height: 1;
+  color: rgba(45, 138, 224, 0.24);
+  pointer-events: none;
+  user-select: none;
+}
+
+.editorial-quote p {
+  font-family: var(--font-serif);
+  font-size: 1.07rem;
+  line-height: 1.82;
+  color: #27303a;
+  margin: 0 0 1.05rem;
+}
+
+.editorial-quote p:first-of-type {
+  padding-top: 0.65rem;
+}
+
+.editorial-quote p:last-of-type {
+  margin-bottom: 0;
+}
+
+.editorial-quote footer {
+  margin-top: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  color: var(--ink-muted);
+}
+
+.editorial-quote cite {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.article-body .katex-display {
+  max-width: var(--measure);
+  margin: 1.5rem auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+}
+
+.ref-group-heading {
+  max-width: var(--measure);
+  margin: 1.8rem auto 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
 .figure-frame {
